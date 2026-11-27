@@ -86,6 +86,7 @@ VISIBLE = False      # VISIBLE: the simulated players decide what to fund only o
 VIS_SEEN_FIRST = False   # with VISIBLE and the 'cheapest' rule: fund first the targets the player can see being studied (CORE rows once
                          # discoverable, revealed ideas under study), and the field of a target it cannot see only when none of those is
                          # workable (VISPREF=1, 17 Oct 2026); False: the cheapest target, seen or not, whose idea may not have occurred
+PRELOCK = frozenset()   # breakthroughs absent from this game from the start (w7f.py ONEQG: the quantum-gravity test whose theory is false)
 PROTO_UNTIL = None   # TOVICTORY (w7f.py): the game plays on past the race's finish to the launch; until this turn the prototype takes the
                      # funded share (no focus is funded, no Endeavour starts) and the spread goes on, as during an Endeavour
 END_UNOCCURRED_ONLY = False   # True: a Grand Endeavour may target only an idea that has not occurred (a revealed goal nobody knows how to reach yet),
@@ -174,7 +175,7 @@ def run(prm, seed, max_turns=450):
     met = {k for k in IDS if prereqs_met(k, have)}; new_rows = []         # rows whose prerequisites are met: only grows, as `have` does
     alts_of = {}                                                          # Competing Solutions: primary -> its alternatives
     for a_, p_ in COMPETE.items(): alts_of.setdefault(p_, []).append(a_)
-    locked = set()                                                        # alternatives locked out: their primary came first
+    locked = set(PRELOCK)                                                 # alternatives locked out: their primary came first (and PRELOCK)
     focus_ins = {}; progress = {}; need = {}; line = {}; opened = {}; occurred = set(); elig_since = {}; occ_turn = {}
     acct = {'income': 0.0, 'lost_empty': 0.0, 'lost_cap': 0.0, 'banked_end': 0.0, 'premium_dilution': 0.0, 'attention': 0.0, 'saturation': 0.0, 'linear': 0.0,
             'att_era': {}, 'prem_era': {}}   # by the era of the row studied: Insight spent on study, and the premium's share of it (accounting only)

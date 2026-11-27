@@ -103,6 +103,7 @@ Times are UTC. Spreads are those computed on 16 October (see above).
 | 16 Oct, evening | the endgame test | Space-era windows never close, and a Space-era idea's chance a turn is set directly (6.6% to 100% tested). | Tamsin: treat the Space era "as the endgame" | at 10–20% a turn, with visible players: 305 / 308 / 381 to 301 / 303 / 377, spread 12.3–9.3 |
 | 16 Oct, late | v3.127 | The endgame rule at 10% a turn written in; the visible-information players become the benchmark. | Tamsin: "I think I like 10% per turn chance with the never closing space window; let's put that in for now" | 305 / 308 / 381; spread 12.3; Plenum (+14) and Tunnelling (+9) still slow |
 | 17 Oct | analyses | Plenum and Tunnelling: the hint as §4 words it; the expert and rivals funding visible work first; the sync report's prerequisite changes; levers to pay turns back. | Tamsin: "then work out how to fix plenum and tunneling" | not adopted yet; best package 305 / 306 / 380, spread 4.5 |
+| 27 Nov | analysis | One quantum-gravity test per atomic world: the one whose theory is false there taken out (`results/one_qg_test_20261127.txt`). | Tamsin: is there "any actual reason to have both of them in a given game"? | 305 / 308 / 381 unchanged, every method within noise; the remaining reason is that the surviving row's name would give the answer away; not adopted |
 
 ## What the costs have been
 

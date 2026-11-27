@@ -1,0 +1,53 @@
+One quantum-gravity test per atomic world? (27 Nov 2026). Tamsin: "if they're an exactly-one pair, is there any actual reason to
+have both of them in a given game, with one reporting false? ... the false one might as well just be taken out of the pool for
+that game, especially as they're both in the same focus anyway".
+
+In every atomic world exactly one of "extra dimensions exist" (String Theory Validation, QP09; Warp and Hyperspace) and
+"spacetime is discrete" (Loop Quantum Gravity, QP10; Tunnelling) holds, so either breakthrough's report settles both, and
+both are Quantum Physics ideas that become discoverable with the unified theory. ONEQG=1 removes from each game the one whose
+theory is false there (w7f.py; harness_ftl_e.PRELOCK: never discoverable, so never glimpsed, targeted or diffused).
+
+Settings: v3.127's defaults (V127) against ONEQG=1 with rivals made under it (QG), the familiar world, three players, 60 games
+a cell (900 games a setting); the elemental worlds have neither row, so their V127 results stand for both. TOVICTORY=1 SAVE_T=1
+PYTHONHASHSEED=0. No game in either setting failed to finish. V127 reproduces the record's figures.
+
+All 15 conditions against base Civ V's 305 / 305 / 380:  V127 305 / 308 / 381   QG 305 / 308 / 381
+
+Familiar world, median victory (certainty) by method:
+  == expert: all 15 conditions V127 305, QG 305 (reference 305)
+     Warp        V127 victory 302.0 cert 280.5 dev  -5.0 | QG victory 299.5 cert 279.0 dev  -6.5
+     Wormhole    V127 victory 315.0 cert 281.5 dev  +8.0 | QG victory 310.5 cert 279.5 dev  +4.5
+     Hyperspace  V127 victory 303.0 cert 276.0 dev  -4.0 | QG victory 307.0 cert 277.0 dev  +1.0
+     Tachyonic   V127 victory 302.0 cert 279.0 dev  -5.0 | QG victory 301.0 cert 278.0 dev  -5.0
+     Tunnelling  V127 victory 314.0 cert 275.0 dev  +7.0 | QG victory 314.0 cert 275.0 dev  +8.0
+     familiar V127: largest deviation 8.0, rms 6.0, unfinished 0 of 300
+     familiar QG: largest deviation 8.0, rms 5.5, unfinished 0 of 300
+  == novice: all 15 conditions V127 308, QG 308 (reference 305)
+     Warp        V127 victory 307.0 cert 289.0 dev  -5.0 | QG victory 309.0 cert 287.0 dev  -3.5
+     Wormhole    V127 victory 317.0 cert 287.0 dev  +5.0 | QG victory 316.0 cert 284.0 dev  +3.5
+     Hyperspace  V127 victory 313.5 cert 281.5 dev  +1.5 | QG victory 311.0 cert 283.5 dev  -1.5
+     Tachyonic   V127 victory 305.0 cert 284.5 dev  -7.0 | QG victory 304.0 cert 282.0 dev  -8.5
+     Tunnelling  V127 victory 319.5 cert 279.0 dev  +7.5 | QG victory 321.5 cert 280.0 dev  +9.0
+     familiar V127: largest deviation 7.5, rms 5.6, unfinished 0 of 300
+     familiar QG: largest deviation 9.0, rms 6.0, unfinished 0 of 300
+  == average: all 15 conditions V127 381, QG 381 (reference 380)
+     Warp        V127 victory 379.0 cert 352.0 dev  -3.0 | QG victory 379.0 cert 354.0 dev  -4.0
+     Wormhole    V127 victory 385.5 cert 347.0 dev  +3.5 | QG victory 384.5 cert 351.5 dev  +1.5
+     Hyperspace  V127 victory 382.0 cert 344.5 dev  +0.0 | QG victory 383.0 cert 346.5 dev  +0.0
+     Tachyonic   V127 victory 377.0 cert 348.5 dev  -5.0 | QG victory 377.5 cert 347.5 dev  -5.5
+     Tunnelling  V127 victory 394.5 cert 344.5 dev +12.5 | QG victory 396.5 cert 344.5 dev +13.5
+     familiar V127: largest deviation 12.5, rms 6.4, unfinished 0 of 300
+     familiar QG: largest deviation 13.5, rms 6.8, unfinished 0 of 300
+
+Reading: removing the false test changes nothing measurable. The pair gives the question two ideas that can occur, so it is
+answered sooner, but that answer is seldom the last thing a race waits on: Tunnelling (which needs discreteness) comes out
+0-2 turns slower, the other methods move both ways within noise (about 1.5-2.5 turns on a 60-game median), and parity holds.
+What removal would change is information, which the simulated players do not exploit: with only the true row in the game,
+seeing its name (a glimpse, which comes before the idea about half the time at 10% a turn each, or a rival holding it) tells a
+player who knows the rule the answer before any test. Merging the two into one decisive row present in every atomic world
+would measure the same as QG without that leak.
+
+Remade by (design/simulator/power): for w in familiar Process Substance; do PYTHONHASHSEED=0 bash compare_settings.sh $w V127
+TOVICTORY=1 SAVE_T=1; done; bash make_pool.sh familiar QG ONEQG=1; PYTHONHASHSEED=0 bash compare_settings.sh familiar QG
+TOVICTORY=1 SAVE_T=1 POOLTAG=QG ONEQG=1; then copy the elemental V127 files as QG. Labels _cmpV127/_cmpQG<X|N|A>_<method>
+(not kept).

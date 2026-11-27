@@ -216,6 +216,7 @@ if os.environ.get('FTLPRICE'):   # FTLPRICE=x: every FTL-related breakthrough's 
         if k in _rows: HF.COSTMULT[k] = HF.COSTMULT.get(k, 1.0) * float(os.environ['FTLPRICE']); COST[k] = _cost(k)
 HF.VISIBLE = os.environ.get('VISIBLE') == '1'   # the players decide what to fund only on what the screens show (harness_ftl_e.VISIBLE)
 HF.VIS_SEEN_FIRST = os.environ.get('VISPREF') == '1'   # ...funding first what they can see being studied (harness_ftl_e.VIS_SEEN_FIRST)
+ONEQG = os.environ.get('ONEQG') == '1'   # atomic worlds: String Theory Validation or Loop Quantum Gravity, whichever's theory is false here, is absent from the game (Tamsin's question, 27 Nov 2026)
 TOVICTORY = os.environ.get('TOVICTORY') == '1'   # with RUNON=1: play each game on to its launch turn (victory.py) instead of stopping at the race's finish
 if TOVICTORY: import victory as V
 SEED0 = int(os.environ.get('SEED0', '17000'))
@@ -312,6 +313,7 @@ def play(s, m, a):
         pm = [r for r in POOL if r['m'] == m]; j0 = (s // len(COND)) * 5
         HF.DIFF = dict(rivals=[{k: v / HF.ECON for k, v in pm[(j0 + j) % len(pm)]['t'].items()} for j in range(5)], contact_era=HF.EO.index('Early Modern'))   # rivals at the player's own pace
     HF.DIFF_LOG.clear(); BLOCK.clear(); HF.END_REQUEST = None
+    HF.PRELOCK = frozenset({'QP10' if a['extradim'] else 'QP09'}) if (ONEQG and world is None) else frozenset()   # exactly one of the two holds (ok)
     HF.TRACE = [] if os.environ.get('TRACE') else None
     HF.END_LOG.clear(); have, log = HF.run(HF.P(**CFG), SEED0 + s, max_turns=int(os.environ.get('MAXT', '450'))); t = {k: tt for k, (tt, d) in have.items()}
     space = min((t[k] for k in t if _rows[k]['era'] == 'Space'), default=None)
