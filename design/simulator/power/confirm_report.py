@@ -61,10 +61,9 @@ for code, name, econ in PLAYERS:
     print(line)
 
 # The check (Tamsin, 27 Nov 2026): every method in every world, for every benchmark player, within these turns of the reference,
-# either way; the limits are outer bounds, and less deviation is better for every player. The average player's limit is not yet
-# stated, so it is held at the earlier 5 until it is.
-TOL = {'X': 5, 'N': 10, 'A': 5}
-print('\n== each of the 15 conditions against the reference (limits: expert 5 turns, novice 10, average 5 until settled; less is better)')
+# either way; the limits are outer bounds, and less deviation is better for every player.
+TOL = {'X': 5, 'N': 10, 'A': 7}
+print('\n== each of the 15 conditions against the reference (limits: expert 5 turns, novice 10, average 7; less is better)')
 fails = 0
 for code, name, econ in PLAYERS:
     cs = [(w, m, x - REF[code]) for w, m, x in cells[code]]; out = [c for c in cs if abs(c[2]) > TOL[code]]; fails += len(out)

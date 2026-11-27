@@ -146,7 +146,7 @@
   - The prototype at 10× the Space price restores parity: 305 / 306 / 380, spread 4.5.
 - **Done (v3.128, 27 November):** the prerequisite changes for Current Rigging, Quantum Computing and Transformation Media (Tamsin), with String Theory Validation and Loop Quantum Gravity merged as Quantum Gravity Experiments.
 - **After v3.128** (`results/v3128_confirmation.txt`): spread 6.4; Tunnelling +3.5 to +4; Plenum the furthest, +5 to +9. The way forward is set out in `ftl_review_20261127.md`.
-- **The standard, settled 27 November (Tamsin):** each of the 15 conditions within 5 turns of base Civ V's for the expert, 10 for the novice; less is better. v3.128 fails it in 7 conditions (`confirm_report.py`). **Open:** the average player's limit (held at 5).
+- **The standard, settled 27 November (Tamsin):** each of the 15 conditions within 5 turns of base Civ V's for the expert, 10 for the novice; less is better. v3.128 fails it in 7 conditions (`confirm_report.py`). The average player's limit: 7 (Tamsin).
 - **Still waiting on Tamsin:** whether the benchmark players fund visible work first (`VISPREF=1`); if so, the turns it takes off the science victory need paying back, and the prototype at 10× the Space price is the measured way. Warp, 3–4 turns quick, is no longer an outlier under any measured package.
 
 ## 2026-10-15: Re-solve §7's building cost scaling for v3.122's era timing

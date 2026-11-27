@@ -31,7 +31,7 @@ Tamsin's own goals, as they stand in the document and the digest:
 
 1. **Parity with base Civ V's science victory, within 5 turns either way.** Absolute. Met.
 2. **No method gives an advantage beyond ordinary game-to-game randomness** (W15 rule 5; digest §9). This had never been given a number, which is one reason the rounds hadn't stopped.
-   - **Settled the same day** (Tamsin): each of the 15 victory conditions, every method in every world on its own, within the player's limit of base Civ V's science victory (305 / 380). The limits are 5 turns for the expert and 10 for the novice, who plays a looser game with more randomness. The average player's limit is still to settle, held at 5 meanwhile. They are outer bounds: "lower variance is still better for both novice and expert". This replaces both the pooled parity check and the spread as the target. The spread stays a diagnostic.
+   - **Settled the same day** (Tamsin): each of the 15 victory conditions, every method in every world on its own, within the player's limit of base Civ V's science victory (305 / 380). The limits are 5 turns for the expert and 10 for the novice, who plays a looser game with more randomness. The average player's limit is 7. They are outer bounds: "lower variance is still better for both novice and expert". This replaces both the pooled parity check and the spread as the target. The spread stays a diagnostic.
    - At v3.128 seven conditions are outside the limits (`confirm_report.py` now prints every one):
      - the expert's atomic Warp (−8) and Tachyonic (−5.5), both quick: the atomic world runs about 4 turns quick for the expert;
      - the average player's atomic Tunnelling (+6.5), Plenum (+7 and +5.5), and Substance Warp (−6) and Wormhole (−6.5).
@@ -88,7 +88,7 @@ This also explains the persistent pattern since round two: Tunnelling and Plenum
 
 ## 6. Decisions for Tamsin
 
-1. ~~The definition of done.~~ Settled: each condition within 5 turns of base Civ V's for the expert, 10 for the novice. Still open: the average player's limit (5, or 10 like the novice, whose play it shares on a weaker economy).
+1. ~~The definition of done.~~ Settled: each condition within 5 turns of base Civ V's for the expert, 10 for the novice. The average player's limit: 7.
 2. The benchmark players: visible work first, yes or no? (It changes the tails, so it comes before step 2.)
 3. The prototype's price as the only parity lever?
 4. The rule for the shape of each method's engineering (or another rule). Then how Plenum, and perhaps Hyperspace and Tunnelling, meet it.

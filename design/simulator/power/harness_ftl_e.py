@@ -87,6 +87,11 @@ VIS_SEEN_FIRST = False   # with VISIBLE and the 'cheapest' rule: fund first the 
                          # discoverable, revealed ideas under study), and the field of a target it cannot see only when none of those is
                          # workable (VISPREF=1, 17 Oct 2026); False: the cheapest target, seen or not, whose idea may not have occurred
 PRELOCK = frozenset()   # breakthroughs absent from this game from the start (w7f.py ONEQG: the quantum-gravity test whose theory is false)
+VIS_WEIGHT = False   # with VISIBLE and the 'cheapest' rule: rank each target by its expected turns to discovery if its focus is funded now:
+                     # its study time (the full price over the funded share of the turn's Insight) plus, for an idea the player cannot
+                     # see, the chance it has not yet occurred times the expected wait for it. That chance is inferred only from what the
+                     # player knows: the turns since the row became discoverable, that it has not been glimpsed, and the rules' chances a
+                     # turn (VISWEIGHT=1, 27 Nov 2026); False: the cheapest full price, seen or not
 PROTO_UNTIL = None   # TOVICTORY (w7f.py): the game plays on past the race's finish to the launch; until this turn the prototype takes the
                      # funded share (no focus is funded, no Endeavour starts) and the spread goes on, as during an Endeavour
 END_UNOCCURRED_ONLY = False   # True: a Grand Endeavour may target only an idea that has not occurred (a revealed goal nobody knows how to reach yet),
@@ -332,6 +337,31 @@ def run(prm, seed, max_turns=450):
             ok_p = (lambda k: prm.premium ** max(0.0, ERA_I[k] - d) <= EXPCAP) if capped else (lambda k: True)
             pri = {k for k in pri if ok_p(k)}
             cp, est, wt = (cand, (lambda k: COSTMULT.get(k, 1.0) * est_price(k)), vwaiting) if VISIBLE else (cpool, est_rem, waiting_c)   # VISIBLE: no hidden state
+            if VISIBLE and VIS_WEIGHT:   # expected turns to discovery, on what the player can know
+                def chance_of(k):        # the rules' chance a turn for this row's idea, and its window (None: the endgame, no window)
+                    t_ = ROWS[k]['tier']
+                    W_ = max((WIN_TURNS.get(ROWS[k]['era'], TURNS[ROWS[k]['era']]) if WIN_TURNS else TURNS[ROWS[k]['era']]) * prm.window[t_] * prm.accel_occ.get(k, 1.0), 1.0)
+                    endless = prm.space_open and ROWS[k]['era'] == 'Space'
+                    p_ = prm.space_chance[t_] if endless and t_ in prm.space_chance else 1 - (1 - min(TARGET[t_], 0.999)) ** (1 / W_)
+                    return p_, (None if endless else W_)
+                def p_occurred(k):       # P(the idea has occurred | discoverable for n turns and never glimpsed)
+                    p_, W_ = chance_of(k); t_ = ROWS[k]['tier']
+                    g_ = GLIMPSE.get(t_, 0.0) if isinstance(GLIMPSE, dict) else GLIMPSE
+                    n_ = turn - opened.get(k, turn)
+                    if W_ is not None: n_ = min(n_, int(W_))
+                    q_ = (1 - p_) * (1 - g_)
+                    if n_ <= 0 or q_ >= 1: return 0.0
+                    a_ = p_ * (1 - q_ ** n_) / (1 - q_)
+                    return a_ / (a_ + q_ ** n_)
+                def wait_left(k):        # expected turns for it to occur if it has not: its chance a turn, or rediscovery once its window has passed
+                    p_, W_ = chance_of(k)
+                    lapsed = W_ is not None and turn - opened.get(k, turn) > W_
+                    return 1 / max(prm.rediscover or 0.1, 1e-6) if lapsed else 1 / max(p_, 1e-6)
+                _share = (0.8 if 'SO05' in have else 0.5) * max(inc, 1e-9)
+                def est(k):
+                    T_ = COSTMULT.get(k, 1.0) * est_price(k) / _share
+                    if ROWS[k]['tier'] == 'CORE' or k in rev_now: return T_   # seen under study (cand holds no seen idea that is idle)
+                    return T_ + (1 - p_occurred(k)) * wait_left(k)
             if VISIBLE and VIS_SEEN_FIRST:   # what the player can see being studied first, the tests before the rest
                 seen = lambda k: ROWS[k]['tier'] == 'CORE' or k in rev_now   # (cand holds no seen idea that is idle)
                 layers = [lambda k: k in pri and seen(k), lambda k: k in pri, lambda k: k in FUNDED and ok_p(k) and seen(k), lambda k: k in FUNDED and ok_p(k)]

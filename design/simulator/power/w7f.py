@@ -217,6 +217,7 @@ if os.environ.get('FTLPRICE'):   # FTLPRICE=x: every FTL-related breakthrough's 
         if k in _rows: HF.COSTMULT[k] = HF.COSTMULT.get(k, 1.0) * float(os.environ['FTLPRICE']); COST[k] = _cost(k)
 HF.VISIBLE = os.environ.get('VISIBLE') == '1'   # the players decide what to fund only on what the screens show (harness_ftl_e.VISIBLE)
 HF.VIS_SEEN_FIRST = os.environ.get('VISPREF') == '1'   # ...funding first what they can see being studied (harness_ftl_e.VIS_SEEN_FIRST)
+HF.VIS_WEIGHT = os.environ.get('VISWEIGHT') == '1'   # ...or ranking targets by expected turns, weighted by the chance an unseen idea has occurred (harness_ftl_e.VIS_WEIGHT)
 ONEQG = os.environ.get('ONEQG') == '1'   # atomic worlds: String Theory Validation or Loop Quantum Gravity, whichever's theory is false here, is absent from the game (Tamsin's question, 27 Nov 2026)
 TOVICTORY = os.environ.get('TOVICTORY') == '1'   # with RUNON=1: play each game on to its launch turn (victory.py) instead of stopping at the race's finish
 if TOVICTORY: import victory as V
