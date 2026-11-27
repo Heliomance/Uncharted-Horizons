@@ -1,0 +1,68 @@
+The expert's best play on visible information (27 Nov 2026). Tamsin: "for expert behaviour, run a few simulations with different
+tactics and see if you can determine an optimal way to play, given only the information available. As a starter, compare 1)
+visible techs first, 2) the current strategy, 3) a weighted approach based on the probability of a given tech having occurred
+based on the information they can see."
+
+Setting: v3.128, the expert alone, all 15 victory conditions, 60 games a condition (900 games a tactic), rivals held fixed at
+v3.128's default (pool128, made by the plain detective) so that only the expert's play changes; TOVICTORY=1 SAVE_T=1
+PYTHONHASHSEED=0. Every tactic plays the same games (same seeds and world truths), so tactics are compared game by game. No game
+in any tactic failed to finish.
+
+The tactics (each a switch on the expert's cheapest-first rule, which picks the field to fund):
+  XCUR  the current rule: fund the field of the cheapest target still wanted (tests first), at its full price, whether or not
+        its idea has occurred, which the player cannot see.
+  XVP   visible work first (VISPREF=1): targets the player can see being studied (CORE rows, revealed ideas under study) before
+        ideas it cannot see.
+  XWP   weighted (VISWEIGHT=1): rank targets by expected turns to discovery if funded now: the study time, plus, for an unseen
+        idea, the chance it has not yet occurred times the expected wait for it. The chance is inferred only from what the
+        player knows: the turns since the row became discoverable, that it has not been glimpsed, and the rules' chances a turn.
+  XVW   both.
+  On top of XWP: XC4 premium cap 4 (EXPCAP=4, from 2); XC0 no premium cap; XH2 hedge on other methods' builds only when two
+  methods remain (HEDGE=two; default from the start); XHN never hedge; XEA Endeavours whenever they pay (ENDRULE=active;
+  default only for the last thing the race waits on); XNF no beeline to the unified theory (EXPFIX=0).
+
+== 1. Each tactic: the expert's victory against base Civ V's 305 (pooled median over the 15 conditions; each condition's median;
+   its range; conditions outside the expert's limit of 5; the mean distance; sd = game-to-game standard deviation within a
+   condition, averaged; median turns of the theory, certainty and the build complete)
+   tactic    pooled         range  out  mean|d|    sd  theory   cert  built | each condition (atomic W Wo H T Tu | Process | Substance)
+   XCUR        -2.0   -8.0.. +4.0    2      3.4   7.6     251    277    286 | -8 -4 -4 -6 +0 | -5 -1 +1 -4 +4 | -5 -1 +1 -4 +4
+   XVP         -4.0   -8.0.. +2.0    5      4.0   7.5     252    274    285 | -8 -6 -2 -8 -2 | -4 -4 -2 -6 +0 | -7 -2 +2 -5 +1
+   XWP         -4.0   -8.0.. +4.0    6      4.7   7.1     252    273    284 | -6 -5 -4 -8 -4 | -4 -6 -2 -7 +2 | -7 -4 +1 -6 +4
+   XVW         -4.0   -8.0.. +4.0    5      4.3   7.0     252    273    284 | -4 -4 -2 -8 -4 | -4 -6 -0 -8 -1 | -7 -2 +2 -6 +4
+   XC4         -5.0  -10.0.. +4.0   10      5.6   7.5     240    270    283 | -10 -8 -7 -6 -6 | -8 -7 -0 -7 -0 | -8 -4 +1 -6 +4
+   XC0         -7.0  -10.0.. +1.0   10      6.4   7.4     226    268    281 | -10 -9 -6 -8 -4 | -8 -9 -3 -8 +0 | -10 -9 -4 -7 +1
+   XH2         -5.0   -8.0.. +2.0    7      4.9   7.1     251    272    283 | -8 -4 -4 -7 -7 | -5 -6 -2 -8 +0 | -8 -4 -3 -6 +2
+   XHN         -4.0   -8.0.. +1.0    7      4.4   7.1     251    272    284 | -6 -4 -2 -7 -7 | -5 -6 -0 -8 +0 | -8 -4 -2 -6 +1
+   XEA         -4.0   -8.0.. +4.0    5      4.4   7.0     252    274    284 | -6 -4 -2 -8 -4 | -4 -6 +0 -7 +3 | -6 -4 -2 -4 +4
+   XNF         -4.0   -7.0.. +2.5    4      3.5   6.9     253    274    285 | -6 -4 -2 -7 -4 | -4 -4 -0 -6 +0 | -5 -2 +0 -6 +2
+
+== 2. Game by game: mean change in the expert's victory turn, with a 95% interval
+   XVP   vs XCUR: -1.76 (-2.47 to -1.06)   vs XWP: +0.33 (-0.31 to +0.96)
+   XWP   vs XCUR: -2.09 (-2.80 to -1.38)
+   XVW   vs XCUR: -1.89 (-2.60 to -1.18)   vs XWP: +0.20 (-0.26 to +0.67)
+   XC4   vs XCUR: -3.04 (-3.75 to -2.32)   vs XWP: -0.94 (-1.62 to -0.27)
+   XC0   vs XCUR: -4.44 (-5.16 to -3.72)   vs XWP: -2.35 (-3.03 to -1.67)
+   XH2   vs XCUR: -2.55 (-3.27 to -1.84)   vs XWP: -0.46 (-1.12 to +0.20)
+   XHN   vs XCUR: -2.36 (-3.07 to -1.64)   vs XWP: -0.27 (-0.93 to +0.39)
+   XEA   vs XCUR: -1.84 (-2.52 to -1.16)   vs XWP: +0.25 (-0.20 to +0.71)
+   XNF   vs XCUR: -1.52 (-2.20 to -0.84)   vs XWP: +0.57 (-0.08 to +1.22)
+
+== 3. Reading
+- Playing on what can be seen beats the current rule by about 2 turns: visible work first -1.8, weighted -2.1, both -1.9, each
+  interval clear of zero. The three are within noise of each other (weighted against visible first: 0.3 turns, not
+  significant). The weighted tactics also play a slightly tighter game (sd 7.0-7.1 against 7.6). The gain is in the
+  investigation: certainty 3-4 turns sooner, the build 1-2 sooner.
+- When to hedge, when to use Endeavours and whether to beeline the theory make no measurable difference (all within 0.6 turns
+  of the weighted tactic, none significant).
+- The premium cap is the one large lever: cap 4 gains another 0.9 turns, no cap 2.4 (the theory at turn 226, not 252). But the
+  simulator's income doesn't respond to what a civilisation researches, so a beeline that skips the late Atomic era's
+  development costs nothing here, where in the game it would weaken the economy. That is why the cap was first introduced
+  (digest §6: "no economic-feedback model now; refine with bot games once playable"). How much the game would punish the
+  beeline isn't known; the simulator can't tell.
+- A better expert is a faster one: with the weighted tactic its pooled median is 301 (-4) and six conditions fall outside its
+  limit of 5, all quick (current rule: 303, two outside). Adopting it moves the parity work, not only the expert.
+- Rivals were held at the plain detective's play. Whether the AI civilisations should play as well as the expert is a separate
+  choice; it would change the rivals' diffusion and so every player's figures.
+
+== 4. Labels: _cmp<label>X_<method>, the expert only (XCUR is v3.128's V128 expert). Remade, in design/simulator/power, by
+   runcell.sh <world> <method> _cmp<label>X_<method> TOVICTORY=1 SAVE_T=1 <switches> for every world and method.

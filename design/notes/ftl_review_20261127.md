@@ -89,6 +89,6 @@ This also explains the persistent pattern since round two: Tunnelling and Plenum
 ## 6. Decisions for Tamsin
 
 1. ~~The definition of done.~~ Settled: each condition within 5 turns of base Civ V's for the expert, 10 for the novice. The average player's limit: 7.
-2. The benchmark players: visible work first, yes or no? (It changes the tails, so it comes before step 2.)
+2. The benchmark players: visible work first, yes or no? (It changes the tails, so it comes before step 2.) Measured the same day (`results/expert_tactics_20261127.txt`): visible work first, a weighting by the chance an unseen idea has occurred, or both, each beat the current rule by about 2 turns and don't differ from each other. Hedging, Endeavour use and the theory beeline make no difference. Loosening the premium cap gains up to 2.4 turns more, but only because the simulator's income ignores what a beeline costs the economy.
 3. The prototype's price as the only parity lever?
 4. The rule for the shape of each method's engineering (or another rule). Then how Plenum, and perhaps Hyperspace and Tunnelling, meet it.
