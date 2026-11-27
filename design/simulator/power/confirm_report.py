@@ -32,7 +32,7 @@ def game(g, econ, modern):
     return v, pt, dt, pace, (len(lk), sum(1 for a in lk if t.get(PRIMARY.get(a), 0) > modern))
 
 
-every = {c: [] for c, _, _ in PLAYERS}; unfinished = {c: 0 for c, _, _ in PLAYERS}
+every = {c: [] for c, _, _ in PLAYERS}; unfinished = {c: 0 for c, _, _ in PLAYERS}; cells = {c: [] for c, _, _ in PLAYERS}
 for w, methods in WORLDS.items():
     print(f'== {w}')
     for code, name, econ in PLAYERS:
@@ -42,7 +42,7 @@ for w, methods in WORLDS.items():
             gs = json.load(open(os.path.join(R, f'w7f_{w}_cmp{label}{code}_{m}.json')))
             rs = [game(g, econ, modern) for g in gs]; un += sum(1 for r in rs if r is None); rs = [r for r in rs if r]
             per[m] = st.median(r[0] for r in rs) if rs else None; res += rs
-        every[code] += res; unfinished[code] += un
+        every[code] += res; unfinished[code] += un; cells[code] += [(w, m, x) for m, x in per.items() if x is not None]
         vic = [r[0] for r in res]; pace = [r[3] for r in res if r[3]]
         line = f'  {name:8} median {st.median(vic):.0f}, mean {st.mean(vic):.1f}, unfinished {un} | ' + ', '.join(f'{m} {x:.0f}' for m, x in per.items() if x)
         if pace: line += f' | from the Modern era: {st.mean(p[0] for p in pace):.0f} discoveries in {st.mean(p[1] for p in pace):.0f} turns'
@@ -59,3 +59,16 @@ for code, name, econ in PLAYERS:
     lk = [r[4] for r in res]
     if any(x[0] for x in lk): line += f'; lock-outs a game {st.mean(x[0] for x in lk):.1f} ({st.mean(x[1] for x in lk):.1f} from the Modern era)'
     print(line)
+
+# The check (Tamsin, 27 Nov 2026): every method in every world, for every benchmark player, within these turns of the reference,
+# either way; the limits are outer bounds, and less deviation is better for every player. The average player's limit is not yet
+# stated, so it is held at the earlier 5 until it is.
+TOL = {'X': 5, 'N': 10, 'A': 5}
+print('\n== each of the 15 conditions against the reference (limits: expert 5 turns, novice 10, average 5 until settled; less is better)')
+fails = 0
+for code, name, econ in PLAYERS:
+    cs = [(w, m, x - REF[code]) for w, m, x in cells[code]]; out = [c for c in cs if abs(c[2]) > TOL[code]]; fails += len(out)
+    print(f"{name:8} limit {TOL[code]}: from {min(c[2] for c in cs):+.1f} to {max(c[2] for c in cs):+.1f}; outside the limit {len(out)} of {len(cs)}"
+          + (': ' + ', '.join(f'{w} {m} {d:+.1f}' for w, m, d in out) if out else ''))
+    print('   ' + ' | '.join(f'{w[:5]} {m[:5]} {d:+.1f}' for w, m, d in cs))
+print(f"{'PASS' if not fails else 'FAIL'}: {fails} condition(s) outside the limit")

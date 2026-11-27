@@ -104,6 +104,7 @@ Times are UTC. Spreads are those computed on 16 October (see above).
 | 16 Oct, late | v3.127 | The endgame rule at 10% a turn written in; the visible-information players become the benchmark. | Tamsin: "I think I like 10% per turn chance with the never closing space window; let's put that in for now" | 305 / 308 / 381; spread 12.3; Plenum (+14) and Tunnelling (+9) still slow |
 | 17 Oct | analyses | Plenum and Tunnelling: the hint as §4 words it; the expert and rivals funding visible work first; the sync report's prerequisite changes; levers to pay turns back. | Tamsin: "then work out how to fix plenum and tunneling" | not adopted yet; best package 305 / 306 / 380, spread 4.5 |
 | 27 Nov | analysis | One quantum-gravity test per atomic world: the one whose theory is false there taken out (`results/one_qg_test_20261127.txt`). | Tamsin: is there "any actual reason to have both of them in a given game"? | 305 / 308 / 381 unchanged, every method within noise; the remaining reason is that the surviving row's name would give the answer away; not adopted |
+| 27 Nov | the standard | Every one of the 15 conditions within the player's limit of base Civ V's science victory: 5 turns for the expert, 10 for the novice, 5 for the average player until settled; less is better. It replaces the pooled parity check and the spread. | Tamsin: "B - though I'd allow up to 10 turns variance for the novice ... the expert plays a tighter game with less randomness, and so it needs to be more tightly tuned" | v3.128: 7 of 45 outside (the expert's atomic Warp and Tachyonic quick; five of the average player's) |
 | 27 Nov | v3.128 | String Theory Validation and Loop Quantum Gravity merged as Quantum Gravity Experiments; Current Rigging, Quantum Computing and Transformation Media one step shorter. | Tamsin: a failed theory shouldn't prove its rival; "do the prereq chain shortenings" | 303 / 306 / 380; spread 6.4; Tunnelling +3.5 to +4, Plenum now furthest (+5 to +9) |
 
 ## What the costs have been
@@ -578,7 +579,7 @@ At 18:29 the Drive was built from Production too. Tamsin, 18:22: "we've not been
 
 **Decisions for Tamsin:**
 
-1. **The way forward** (`ftl_review_20261127.md`, 27 November): a definition of done, a frozen yardstick, one structural pass and one price pass, then stop. Plenum (+5 to +9) is the one method outside 5 turns of its field.
+1. **The way forward** (`ftl_review_20261127.md`, 27 November): the definition of done is settled (every condition within 5 turns of base Civ V's for the expert, 10 for the novice, the average player's limit still to settle); then a frozen yardstick, one structural pass and one price pass, then stop. At v3.128, 7 of the 45 conditions are outside.
 2. **The benchmark players.** Should the expert and the rivals fund visible work first (`VISPREF=1`)? It's a modelling question, not a design one. Measured on 17 October with both quantum-gravity rows; it would need re-measuring on v3.128, with the turns it takes off the science victory paid back (the prototype at 10× the Space price was the measured way).
 3. **The other ways to level the methods**, measured before v3.127 (each would now need re-measuring on top of it):
    - **Treat the depth.** The sync report's three prerequisite changes, three dearer rows and Space ×1.1, measured so far only with the old players.

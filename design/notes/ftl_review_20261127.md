@@ -30,9 +30,12 @@ From the field, Warp sits at −4 to −0.5, Wormhole −4.5 to +5.5, Tachyonic 
 Tamsin's own goals, as they stand in the document and the digest:
 
 1. **Parity with base Civ V's science victory, within 5 turns either way.** Absolute. Met.
-2. **No method gives an advantage beyond ordinary game-to-game randomness** (W15 rule 5; digest §9). This has never been given a number, which is one reason the rounds haven't stopped. Proposal: *every method within 5 turns of its world's field, for every benchmark player and world*. That is the same tolerance as parity. In the simulator it means no worse than about 31% / 69% head to head, and in real games closer to even. Anything tighter is near the measurement's floor.
-   - On this test v3.128 fails only for Plenum: five of its six cells, at +6 to +9.
-   - Three other cells sit at the edge (Wormhole +5.5 and Tachyonic −6 for one or two players in the familiar world), within the measurement's error of the line.
+2. **No method gives an advantage beyond ordinary game-to-game randomness** (W15 rule 5; digest §9). This had never been given a number, which is one reason the rounds hadn't stopped.
+   - **Settled the same day** (Tamsin): each of the 15 victory conditions, every method in every world on its own, within the player's limit of base Civ V's science victory (305 / 380). The limits are 5 turns for the expert and 10 for the novice, who plays a looser game with more randomness. The average player's limit is still to settle, held at 5 meanwhile. They are outer bounds: "lower variance is still better for both novice and expert". This replaces both the pooled parity check and the spread as the target. The spread stays a diagnostic.
+   - At v3.128 seven conditions are outside the limits (`confirm_report.py` now prints every one):
+     - the expert's atomic Warp (−8) and Tachyonic (−5.5), both quick: the atomic world runs about 4 turns quick for the expert;
+     - the average player's atomic Tunnelling (+6.5), Plenum (+7 and +5.5), and Substance Warp (−6) and Wormhole (−6.5).
+   - The novice is within 10 everywhere, though its atomic Wormhole is at +9.5.
 3. **The investigation plays well and alike for every method** (W12, W17): the theory, steady narrowing, certainty. Met, as above.
 4. **The benchmark players approximate real players** (Tamsin: rivals are "an approximation of what the real game would have"; the players decide on what the screens show). One question remains open: should the expert and the rivals fund work they can see before ideas they can't (`VISPREF`)?
 
@@ -68,9 +71,9 @@ This also explains the persistent pattern since round two: Tunnelling and Plenum
 ## 5. How to get there: one pass, then stop
 
 **Step 1: fix the yardstick** (decisions, no measuring):
-- the definition of done (proposed: every method within 5 turns of its field for every player and world, confirmed at 120 games a cell, which cuts each method's measurement error from about ±1.3 to ±0.9 turns);
+- the definition of done: settled, as in section 2. Confirm at 120 games a cell, which cuts each condition's measurement error from about ±1.3 to ±0.9 turns;
 - the benchmark players (decide `VISPREF` once, then change the player model only for a demonstrated bug);
-- one lever for parity only: the prototype's price. It comes after the race, so it moves every method's victory alike and leaves the balance alone (measured on 17 October: 5× → 10× the Space price added 5 turns to every method). Era prices, the Space price and the 10% chance stay where they are.
+- one lever for parity only: the prototype's price. It comes after the race, so it moves every method's victory alike and leaves the balance alone (measured on 17 October: 5× → 10× the Space price added 5 turns to every method). Era prices, the Space price and the 10% chance stay where they are. A uniform lever can centre a player's conditions but not narrow them. The expert's run from −8 to +4, 12 turns, which is more than its 10-turn band, so the balance work is needed whatever the lever.
 
 **Step 2: one structural decision, on design grounds.** Adopt a rule for the shape of every method's engineering, for example: *a build row may wait only on the unified theory, the method's own tests and what they need, and rows a player can have from the start of the Space era at ×1.* Add it to W15 and to the battery, so it holds from then on. Then decide, in one sitting, how the methods it flags meet it in a way that makes sense for their physics and lane. At v3.128 that is mainly Plenum, with Hyperspace at the edge. Tunnelling breaks the rule but is inside the tolerance; whether to bring it into line anyway is part of the same sitting. Shapes still vary in fields, tests, instruments and power, so W15's rule 4 holds.
 
@@ -85,7 +88,7 @@ This also explains the persistent pattern since round two: Tunnelling and Plenum
 
 ## 6. Decisions for Tamsin
 
-1. The definition of done: within 5 turns of the field for every method, player and world, at 120 games a cell? Or another number?
+1. ~~The definition of done.~~ Settled: each condition within 5 turns of base Civ V's for the expert, 10 for the novice. Still open: the average player's limit (5, or 10 like the novice, whose play it shares on a weaker economy).
 2. The benchmark players: visible work first, yes or no? (It changes the tails, so it comes before step 2.)
 3. The prototype's price as the only parity lever?
 4. The rule for the shape of each method's engineering (or another rule). Then how Plenum, and perhaps Hyperspace and Tunnelling, meet it.
