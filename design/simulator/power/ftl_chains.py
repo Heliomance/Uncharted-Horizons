@@ -12,6 +12,8 @@ The trees come from the simulator's own reading of the design document (worlds.p
 the proposal); the method definitions from ftl_balance.py (the agreed levers: Transformation Media in Wormhole's build, no NP11
 in atomic Tachyonic's); price notes from the document's prerequisite cells.
 
+The default proposal was adopted in v3.128; to redraw that comparison, give the v3.127 document as UH_DOC (git show
+e.g. 4bf5379:design/tech_tree.md > v3127.md), since against v3.128 it changes nothing.
 Usage: python3 ftl_chains.py <out.html> [--lag CUR:PROP]
        --lag reads each method's victory median against its world's field from saved results (ftl_sync.py labels, e.g.
        V127:P3) and adds it to the summary table.
@@ -20,7 +22,7 @@ Usage: python3 ftl_chains.py <out.html> [--lag CUR:PROP]
 import sys, os, re, json, html, subprocess, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DOC = os.path.join(HERE, '..', '..', 'tech_tree.md')
+DOC = os.environ.get('UH_DOC') or os.path.join(HERE, '..', '..', 'tech_tree.md')   # UH_DOC: another version of the document (as scratch_run.sh)
 PROPOSAL = os.environ.get('PROPOSAL') or (
     'AE20|4|QM-E19 + AE14;'
     'CP10|4|((QP07 + CP01) or GN10) — **cost ×2**;'

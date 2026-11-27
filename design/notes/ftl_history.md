@@ -104,6 +104,7 @@ Times are UTC. Spreads are those computed on 16 October (see above).
 | 16 Oct, late | v3.127 | The endgame rule at 10% a turn written in; the visible-information players become the benchmark. | Tamsin: "I think I like 10% per turn chance with the never closing space window; let's put that in for now" | 305 / 308 / 381; spread 12.3; Plenum (+14) and Tunnelling (+9) still slow |
 | 17 Oct | analyses | Plenum and Tunnelling: the hint as §4 words it; the expert and rivals funding visible work first; the sync report's prerequisite changes; levers to pay turns back. | Tamsin: "then work out how to fix plenum and tunneling" | not adopted yet; best package 305 / 306 / 380, spread 4.5 |
 | 27 Nov | analysis | One quantum-gravity test per atomic world: the one whose theory is false there taken out (`results/one_qg_test_20261127.txt`). | Tamsin: is there "any actual reason to have both of them in a given game"? | 305 / 308 / 381 unchanged, every method within noise; the remaining reason is that the surviving row's name would give the answer away; not adopted |
+| 27 Nov | v3.128 | String Theory Validation and Loop Quantum Gravity merged as Quantum Gravity Experiments; Current Rigging, Quantum Computing and Transformation Media one step shorter. | Tamsin: a failed theory shouldn't prove its rival; "do the prereq chain shortenings" | 304 / 306 / 380; spread 8.5; Plenum fixed, Tunnelling now furthest (+11 to +12) |
 
 ## What the costs have been
 
@@ -563,26 +564,31 @@ At 18:29 the Drive was built from Production too. Tamsin, 18:22: "we've not been
 - **Paying turns back.** The race is set by when the unified theory arrives, turn 250–253 under every price. The expert reaches for the theory once development brings its premium within ×2, and development counts Insight, not discoveries. So the Space price (×1.15), the Atomic price (×1.1) and an 8% chance a turn each buy only 1–2 turns, and widen the spread. The prototype's price comes after the race and lengthens every method alike: at 10× the Space price instead of 5×, the package is at 305 / 306 / 380, spread 4.5.
 - **The Space era's other content.** About 14 non-FTL Space-era breakthroughs at the launch under that package, against 19–20 at v3.127 and 14.6–16.5 for the old players. The v3.127 figure was inflated by fields funded for ideas that hadn't occurred.
 
+### 27 November: v3.128
+
+- **What changed.** String Theory Validation and Loop Quantum Gravity merged as Quantum Gravity Experiments (Tamsin: a failed Loop Quantum Gravity proving string theory unstudied, and a second row with nothing left to tell, felt wrong; taking the false one out would have let the survivor's name give the answer away). With it, the sync report's three prerequisite changes: Current Rigging after the Celestial Current Survey and Aerospace Industry; Quantum Computing without Planetary Data Networks; Transformation Media after the exotic-matter breakthrough, validated.
+- **Measured** (`results/v3128_confirmation.txt`): 304 / 306 / 380 on all 15 conditions, none unfinished; spread 8.5, from 12.3. Plenum within 5.5–8 of its field (from 13–15), Wormhole within 4.
+- **Tunnelling did not improve: the merge undid its gain.** The three changes alone (re-run as P3R) make Quantum Computing 9–11 turns sooner and put Tunnelling at +8 / +7 / +1.5; with the merge, Quantum Computing comes when it did at v3.127 and Tunnelling sits at +12 / +12 / +11. The likeliest reason: two tests answered the atomic question on extra dimensions and discreteness sooner than one does, and in a Tunnelling world that answer is what rules out Warp and Hyperspace, so the players turn to Computing later. The one-test runs on v3.127 had not shown it, because Planetary Data Networks held Quantum Computing back anyway.
+- **Measured, not adopted:** Quantum Gravity Experiments as CORE helps the weaker players most, Quantum Computing ×1 the expert most; both together bring Tunnelling to +2.5 / +9 / +5 and the spread to 6.9, at 305 / 306 / 379.
+
 ## Where it stands
 
 **Settled in v3.127:** the Space era as the endgame, at 10% a turn, and the benchmark players who decide on what the screens show (305 / 308 / 381, spread 12.3).
 
+**Settled in v3.128:** Quantum Gravity Experiments, and the three shorter chains (304 / 306 / 380, spread 8.5).
+
 **Decisions for Tamsin:**
 
-1. **How to fix Plenum (+14) and Tunnelling (+9)** (measured 17 October, above):
-   - **The benchmark players.** Should the expert and the rivals fund visible work first (`VISPREF=1`)? It's a modelling question, not a design one.
-   - **The design.** The sync report's prerequisite changes for Current Rigging and Quantum Computing, and perhaps Transformation Media's.
-   - **Parity**, if the players change: the prototype at 10× the Space price.
-   - With all three: 305 / 306 / 380, spread 4.5.
-   - With the prerequisite changes alone, and today's players: 303 / 306 / 380, spread 7.4 (6.7 with Transformation Media).
-2. **The other ways to level the methods**, measured before v3.127 (each would now need re-measuring on top of it):
+1. **Tunnelling (+11 to +12)** (measured 27 November, above): Quantum Gravity Experiments as CORE with Quantum Computing at ×1 brings it to +2.5 / +9 / +5 and the spread to 6.9, at 305 / 306 / 379.
+2. **The benchmark players.** Should the expert and the rivals fund visible work first (`VISPREF=1`)? It's a modelling question, not a design one. Measured on 17 October with both quantum-gravity rows; it would need re-measuring on v3.128, with the turns it takes off the science victory paid back (the prototype at 10× the Space price was the measured way).
+3. **The other ways to level the methods**, measured before v3.127 (each would now need re-measuring on top of it):
    - **Treat the depth.** The sync report's three prerequisite changes, three dearer rows and Space ×1.1, measured so far only with the old players.
    - **Remove the waits in sequence.**
      - The funded-focus rule with the FTL rows ×1.4, measured with visible-information players. It leaves Plenum (+2 to +6) and Tunnelling (+3 to +4) slowest, because Aerospace Industry, Reusable Launch Vehicle and Planetary Data Networks are on their routes but are no FTL requirement themselves, so the rule, which covers only the FTL screen's requirements, doesn't reach them.
      - A shorter Space-era window. It would mean sizing the Space era's windows at less than half the era (§1.2). The 14-turn window measured 301 / 302 / 376 and 6.7, inside the limit, but only with the old players.
      - A W16-like rule. As simulated it is 6–10 turns too short; nothing milder has been measured.
      - The Space era as the endgame: windows that never close, with a chance a turn of 15–20%. At parity with visible-information players, spread 9–10; Plenum and Tunnelling would still need their own fix.
-3. **The weaker players.** Whether their Endeavour rule runs as scripted (`ENDREQ=1`), and whether their ties are broken in a fixed order, which would end the hash seed's effect.
+4. **The weaker players.** Whether their Endeavour rule runs as scripted (`ENDREQ=1`), and whether their ties are broken in a fixed order, which would end the hash seed's effect.
 
 **Never measured:**
 

@@ -61,7 +61,7 @@ These are real issues in the tree. The battery's reference files had been lost i
 1. **Templates and conditionals: 10 unique strings Unciv wouldn't recognise.** Most lack a required parameter. Unciv's templates end in a city filter, e.g. `[relativeAmount]% Production when constructing [buildingFilter] wonders [cityFilter]`, and the tree's versions omit it. The conditional `<upon building>` isn't an Unciv conditional. Full list in `RESULTS_v3.112.txt` and below.
 2. **Filter values: 3 problems.** The Advisory Council row still has the placeholders `+X` and `N` (its numbers are "set at spec"), and the Spy Satellite row uses `Satellite`, which isn't a valid unit filter.
 3. **Costs: 2 fork buildings have no explicit cost,** Shockproof Walls and Storage Array.
-4. **Worlds: Exotic Matter Engineering** has a prerequisite that depends on a validated hypothesis, but the row doesn't declare which worlds it belongs to.
+4. **Worlds: Exotic Matter Engineering** has a prerequisite that depends on a validated hypothesis, but the row doesn't declare which worlds it belongs to. Since v3.128 Transformation Media is in the same position, with the same prerequisite. Both rows say in words that they exist only where exotic matter is validated, a form the check doesn't read.
 
 The 10 unrecognised strings:
 

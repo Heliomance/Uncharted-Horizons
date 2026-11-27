@@ -6,7 +6,8 @@ import harness_ftl_e as HF, worlds as W, gen_data as G
 world = None if sys.argv[1] == 'familiar' else sys.argv[1]; N = int(sys.argv[2])
 _rows = W.set_world(world); HF.ROWS = _rows; HF.IDS = sorted(_rows); HF.FOCUS = {k: _rows[k]['focus'] for k in HF.IDS}; HF.ERA_I = {k: HF.EO.index(_rows[k]['era']) for k in HF.IDS}
 if world is None:
-    HOST = {'exotic': ['QP11'], 'extradim': ['QP09', 'QP10'], 'discrete': ['QP09', 'QP10'], 'bubble': ['MS08'], 'closed': ['RC07'], 'throat': ['MS08'],
+    HOST = {'exotic': ['QP11'], 'extradim': ['QP09', 'QP10'], 'discrete': ['QP09', 'QP10'],   # QP10 only before v3.128, which merged it into QP09
+            'bubble': ['MS08'], 'closed': ['RC07'], 'throat': ['MS08'],
             'leak': ['RC11'], 'dark': ['RC05'], 'coherence': ['CP21'], 'hartman': ['QP14'], 'tachDE': ['RC06'], 'tachyon': ['QP15']}   # v3.112: the sector is tested beyond the Standard Model (W1), not on QP06
     COND = {'Warp': ['exotic', 'extradim', 'bubble'], 'Wormhole': ['exotic', 'closed', 'throat'], 'Hyperspace': ['extradim', 'leak', 'dark'],
             'Tunnelling': ['coherence', 'discrete', 'hartman'], 'Tachyonic': ['tachDE', 'closed', 'tachyon']}
@@ -313,7 +314,7 @@ def play(s, m, a):
         pm = [r for r in POOL if r['m'] == m]; j0 = (s // len(COND)) * 5
         HF.DIFF = dict(rivals=[{k: v / HF.ECON for k, v in pm[(j0 + j) % len(pm)]['t'].items()} for j in range(5)], contact_era=HF.EO.index('Early Modern'))   # rivals at the player's own pace
     HF.DIFF_LOG.clear(); BLOCK.clear(); HF.END_REQUEST = None
-    HF.PRELOCK = frozenset({'QP10' if a['extradim'] else 'QP09'}) if (ONEQG and world is None) else frozenset()   # exactly one of the two holds (ok)
+    HF.PRELOCK = frozenset({'QP10' if a['extradim'] else 'QP09'}) if (ONEQG and world is None and 'QP10' in _rows) else frozenset()   # exactly one of the two holds (ok); no-op since v3.128, which merged them
     HF.TRACE = [] if os.environ.get('TRACE') else None
     HF.END_LOG.clear(); have, log = HF.run(HF.P(**CFG), SEED0 + s, max_turns=int(os.environ.get('MAXT', '450'))); t = {k: tt for k, (tt, d) in have.items()}
     space = min((t[k] for k in t if _rows[k]['era'] == 'Space'), default=None)

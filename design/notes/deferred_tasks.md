@@ -1,7 +1,7 @@
 # Deferred Tasks — Uncharted Horizons
 
-## 2026-10-16: Bring the browser mockups to v3.127
-- **Raised by:** v3.127 (the Space era as the endgame; players on visible information).
+## 2026-10-16: Bring the browser mockups to v3.128
+- **Raised by:** v3.127 (the Space era as the endgame; players on visible information); v3.128 changes four FTL rows too (Quantum Gravity Experiments; Current Rigging, Quantum Computing and Transformation Media).
 - **Where:** `design/mockups/sim_web/` (the replay viewer and the live game, published as artifacts). Their engine is a port of the simulator at v3.126's defaults: Space-era windows close, and the live game's *Automatic* funding and Advisor use the old "most work waiting" rule, which counts ideas the player cannot see.
 - **Fix:** port `space_open` / `space_chance` (`harness_ftl_e.py`) and the visible-information choices (`VISIBLE`) to `engine.js`, rebuild `bundle.json`, re-run the bit-for-bit tests against the simulator's new defaults, and republish both pages to their links.
 
@@ -144,7 +144,9 @@
   - The expert and the rivals funding visible work first (`VISPREF=1`) halves the expert's Plenum lag.
   - The sync report's prerequisite changes for Current Rigging and Quantum Computing (P2) take a step out of each chain. With today's players: 303 / 306 / 380, spread 7.4 (6.7 with Transformation Media's change too). With visible work first: spread 4.3 but 4–5 turns short.
   - The prototype at 10× the Space price restores parity: 305 / 306 / 380, spread 4.5.
-- **Waiting on Tamsin:** whether the benchmark players fund visible work first; whether to write in the prerequisite changes (and Transformation Media's); and, with the new players, the prototype at 10×. Then v3.128 with a full confirmation. Warp, 3–4 turns quick, is no longer an outlier under any measured package.
+- **Done (v3.128, 27 November):** the prerequisite changes for Current Rigging, Quantum Computing and Transformation Media (Tamsin), with String Theory Validation and Loop Quantum Gravity merged as Quantum Gravity Experiments.
+- **Tunnelling after v3.128** (`results/v3128_confirmation.txt`): now the furthest from its field (+11 to +12), since one quantum-gravity test answers later than two did. Measured, waiting on Tamsin: Quantum Gravity Experiments as CORE with Quantum Computing at ×1 brings it to +2.5 / +9 / +5 (spread 6.9, 305 / 306 / 379).
+- **Still waiting on Tamsin:** whether the benchmark players fund visible work first (`VISPREF=1`); if so, the turns it takes off the science victory need paying back, and the prototype at 10× the Space price is the measured way. Warp, 3–4 turns quick, is no longer an outlier under any measured package.
 
 ## 2026-10-15: Re-solve §7's building cost scaling for v3.122's era timing
 - **Surfaced during:** v3.122, which moved the Modern, Atomic and Space eras (the Atomic era now from about turn 228, the Space era from about 264 to 320 on a good economy).

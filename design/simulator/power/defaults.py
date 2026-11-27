@@ -27,6 +27,8 @@ Since v3.127 (the Space era as the endgame; Tamsin, 16 Oct 2026): no Space-era i
 STANDARD idea occurs with a 10% chance each turn once discoverable (SPACEOCC=0.1); the benchmark players decide what to fund
 only on what the screens show (VISIBLE=1: the expert also knows the fixed foundations, the novice only the screens); rivals
 made under these settings (POOLTAG=127). All 15 conditions 305 / 308 / 381.
+Since v3.128 (Quantum Gravity Experiments; Current Rigging, Quantum Computing and Transformation Media one step shorter;
+Tamsin, 27 Nov 2026): rivals made under v3.128's tree (POOLTAG=128).
 Importing this module applies them to any switch that isn't set, so a run simulates the agreed design unless told
 otherwise; set a switch to override it, and LEVERS= (empty) to switch every lever off. Every tool that loads the tree imports this module through reach.py.
 
@@ -39,7 +41,7 @@ FINAL = {'LEVERS': 'abcrwgpnyhukqvVm', 'WROWX': '4',
          'REDISCOVER': '0.1', 'ENDUNOCC': '1', 'W16': '0',   # the safety-net package and no W16 (v3.120, 15 Oct 2026); ENDUNOCC: see above
          'DEVENDS': 'Primitive:194,Ancient:1052,Classical:2590,Medieval:6859,Early_Modern:23900,Modern:66231,Atomic:113629,Space:209676',
          'WINTURNS': 'Primitive:33,Ancient:36,Classical:28,Medieval:36,Early_Modern:49,Modern:46,Atomic:36,Space:56',   # v3.122, v3.123: see above
-         'ERAPRICE': 'Ancient:1.5', 'MODERNPRICE': '1', 'ATOMICPRICE': '1', 'SPACEPRICE': '1.05', 'POOLTAG': '127',
+         'ERAPRICE': 'Ancient:1.5', 'MODERNPRICE': '1', 'ATOMICPRICE': '1', 'SPACEPRICE': '1.05', 'POOLTAG': '128',
          'COMPETE': '1',   # v3.124: Competing Solutions' margins and lock-outs (competing.py)
          'SPACEOCC': '0.1', 'VISIBLE': '1'}   # v3.127: the Space era as the endgame; players on visible information only
 
