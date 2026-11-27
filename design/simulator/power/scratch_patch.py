@@ -14,12 +14,10 @@ def setcell(rid,col,val):
 def add_after(anchor, rid, name, tier, era, pre, eff):
     if any(l.startswith(f'| {rid} |') for l in L): return   # v3.112+: the canonical tree already holds the agreed rows
     L.insert(row(anchor)+1, f'| {rid} | **{name}** | {tier} | {era} | {pre} | {eff} | |')
-setcell('QM-E23',2,'STANDARD'); setcell('QM-E23',4,'QM-E19 + RK07 + AE14')
-setcell('QP11',4,'QP08 + QP12 (Casimir Effect Amplification) + MS02 (Nanotechnology)')
-setcell('QM-E27',4,'QM-E04 (Unified Field) + RC01 (Relativity) + MA13 (Topology)')
-setcell('QP14',4,'(QP07 or GN10) + RK16')
-setcell('RC05',4,'RC01 + RK05 + (QP08 or QM-E27)')
-setcell('CP10',4,'((QP07 + CP01) or GN10) + CP16')
+# (Until 27 Nov 2026 six unconditional setcell calls here rewrote QM-E23, QP11, QM-E27, QP14, RC05 and CP10 to the v3.112 redesign's
+# cells. The document has carried those cells since v3.112, so they changed nothing until v3.128 changed CP10, which they then undid
+# in every run: removed. The check at the end now warns whenever a run's copy differs from the document's prerequisites.)
+DOC0 = list(L)   # the document as copied, before any patch
 add_after('RC10','RC11','Gravitational Leakage Survey','STANDARD','Space',f'RC03 + {LEAK}','(scratch)')
 add_after('CP15','CP16','Planetary Data Networks','STANDARD','Space','CP04 + CP07','(scratch)')
 add_after('CP16','CP21','Macroscopic Quantum Control','STANDARD','Space','CP10','(scratch)')
@@ -121,4 +119,12 @@ if os.environ.get('DRY') == '1':
 # SETCELL='ROW|column|text;...' (measurement): set a cell of the run's copy, e.g. a prerequisite (column 4) or a tier (column 2)
 for spec in [x for x in os.environ.get('SETCELL', '').split(';') if x.strip()]:
     rid, col, val = spec.split('|', 2); setcell(rid.strip(), int(col), val.strip())
+# warn when the copy's prerequisites differ from the document's, other than by a price note or by an explicit SETCELL (a measured variant)
+_note = lambda s: re.sub(r'\s*—\s*\*\*cost ×[\d.]+\*\*', '', s).strip()
+_cells = lambda lines: {l.split(' | ')[0][2:]: _note(l.split(' | ')[4]) for l in lines if re.match(r'^\| [A-Z][A-Z0-9-]* \| \*\*', l) and len(l.split(' | ')) > 5}
+_explicit = {x.split('|', 1)[0].strip() for x in os.environ.get('SETCELL', '').split(';') if x.strip()}
+_d0, _d1 = _cells(DOC0), _cells(L)
+for _k in sorted(set(_d0) & set(_d1)):
+    if _d0[_k] != _d1[_k] and _k not in _explicit:
+        print(f"WARNING: the run's copy changes {_k}'s prerequisites from the document's ({_d0[_k]!r} -> {_d1[_k]!r})", file=sys.stderr)
 open(p,'w',encoding='utf-8').write('\n'.join(L)); print("scratch redesign in place")

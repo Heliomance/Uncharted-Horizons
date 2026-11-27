@@ -145,7 +145,7 @@
   - The sync report's prerequisite changes for Current Rigging and Quantum Computing (P2) take a step out of each chain. With today's players: 303 / 306 / 380, spread 7.4 (6.7 with Transformation Media's change too). With visible work first: spread 4.3 but 4–5 turns short.
   - The prototype at 10× the Space price restores parity: 305 / 306 / 380, spread 4.5.
 - **Done (v3.128, 27 November):** the prerequisite changes for Current Rigging, Quantum Computing and Transformation Media (Tamsin), with String Theory Validation and Loop Quantum Gravity merged as Quantum Gravity Experiments.
-- **Tunnelling after v3.128** (`results/v3128_confirmation.txt`): now the furthest from its field (+11 to +12), since one quantum-gravity test answers later than two did. Measured, waiting on Tamsin: Quantum Gravity Experiments as CORE with Quantum Computing at ×1 brings it to +2.5 / +9 / +5 (spread 6.9, 305 / 306 / 379).
+- **After v3.128** (`results/v3128_confirmation.txt`): spread 6.4; Tunnelling +3.5 to +4; Plenum the furthest, +5 to +9. The way forward is set out in `ftl_review_20261127.md`.
 - **Still waiting on Tamsin:** whether the benchmark players fund visible work first (`VISPREF=1`); if so, the turns it takes off the science victory need paying back, and the prototype at 10× the Space price is the measured way. Warp, 3–4 turns quick, is no longer an outlier under any measured package.
 
 ## 2026-10-15: Re-solve §7's building cost scaling for v3.122's era timing

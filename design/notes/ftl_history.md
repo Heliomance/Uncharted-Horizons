@@ -104,7 +104,7 @@ Times are UTC. Spreads are those computed on 16 October (see above).
 | 16 Oct, late | v3.127 | The endgame rule at 10% a turn written in; the visible-information players become the benchmark. | Tamsin: "I think I like 10% per turn chance with the never closing space window; let's put that in for now" | 305 / 308 / 381; spread 12.3; Plenum (+14) and Tunnelling (+9) still slow |
 | 17 Oct | analyses | Plenum and Tunnelling: the hint as §4 words it; the expert and rivals funding visible work first; the sync report's prerequisite changes; levers to pay turns back. | Tamsin: "then work out how to fix plenum and tunneling" | not adopted yet; best package 305 / 306 / 380, spread 4.5 |
 | 27 Nov | analysis | One quantum-gravity test per atomic world: the one whose theory is false there taken out (`results/one_qg_test_20261127.txt`). | Tamsin: is there "any actual reason to have both of them in a given game"? | 305 / 308 / 381 unchanged, every method within noise; the remaining reason is that the surviving row's name would give the answer away; not adopted |
-| 27 Nov | v3.128 | String Theory Validation and Loop Quantum Gravity merged as Quantum Gravity Experiments; Current Rigging, Quantum Computing and Transformation Media one step shorter. | Tamsin: a failed theory shouldn't prove its rival; "do the prereq chain shortenings" | 304 / 306 / 380; spread 8.5; Plenum fixed, Tunnelling now furthest (+11 to +12) |
+| 27 Nov | v3.128 | String Theory Validation and Loop Quantum Gravity merged as Quantum Gravity Experiments; Current Rigging, Quantum Computing and Transformation Media one step shorter. | Tamsin: a failed theory shouldn't prove its rival; "do the prereq chain shortenings" | 303 / 306 / 380; spread 6.4; Tunnelling +3.5 to +4, Plenum now furthest (+5 to +9) |
 
 ## What the costs have been
 
@@ -567,19 +567,18 @@ At 18:29 the Drive was built from Production too. Tamsin, 18:22: "we've not been
 ### 27 November: v3.128
 
 - **What changed.** String Theory Validation and Loop Quantum Gravity merged as Quantum Gravity Experiments (Tamsin: a failed Loop Quantum Gravity proving string theory unstudied, and a second row with nothing left to tell, felt wrong; taking the false one out would have let the survivor's name give the answer away). With it, the sync report's three prerequisite changes: Current Rigging after the Celestial Current Survey and Aerospace Industry; Quantum Computing without Planetary Data Networks; Transformation Media after the exotic-matter breakthrough, validated.
-- **Measured** (`results/v3128_confirmation.txt`): 304 / 306 / 380 on all 15 conditions, none unfinished; spread 8.5, from 12.3. Plenum within 5.5–8 of its field (from 13–15), Wormhole within 4.
-- **Tunnelling did not improve: the merge undid its gain.** The three changes alone (re-run as P3R) make Quantum Computing 9–11 turns sooner and put Tunnelling at +8 / +7 / +1.5; with the merge, Quantum Computing comes when it did at v3.127 and Tunnelling sits at +12 / +12 / +11. The likeliest reason: two tests answered the atomic question on extra dimensions and discreteness sooner than one does, and in a Tunnelling world that answer is what rules out Warp and Hyperspace, so the players turn to Computing later. The one-test runs on v3.127 had not shown it, because Planetary Data Networks held Quantum Computing back anyway.
-- **Measured, not adopted:** Quantum Gravity Experiments as CORE helps the weaker players most, Quantum Computing ×1 the expert most; both together bring Tunnelling to +2.5 / +9 / +5 and the spread to 6.9, at 305 / 306 / 379.
+- **Measured** (`results/v3128_confirmation.txt`): 303 / 306 / 380 on all 15 conditions, none unfinished; spread 6.4, from 12.3. Tunnelling within 3.5–4 of its field (from 7–12.5), Wormhole within 5.5, Plenum now the furthest at +5 to +9 (from 13–15).
+- **A simulator fault, found the same day.** The run patch (`scratch_patch.py`) still rewrote six rows to the v3.112 redesign's cells. They had matched the document since v3.112, so nothing showed until v3.128 changed Quantum Computing, which the patch then put back as it was. The first confirmation therefore measured Quantum Computing still needing Planetary Data Networks (304 / 306 / 380, spread 8.5, Tunnelling +11 to +12), and its explanation, that the merge had cancelled Tunnelling's gain, was wrong (Claude's error: it was checked against a run of the changes without the merge, but not against the run's own copy of the tree). The rewrites are gone, and the patch now warns whenever a run's copy differs from the document's prerequisites. Nothing measured before v3.128 was affected.
 
 ## Where it stands
 
 **Settled in v3.127:** the Space era as the endgame, at 10% a turn, and the benchmark players who decide on what the screens show (305 / 308 / 381, spread 12.3).
 
-**Settled in v3.128:** Quantum Gravity Experiments, and the three shorter chains (304 / 306 / 380, spread 8.5).
+**Settled in v3.128:** Quantum Gravity Experiments, and the three shorter chains (303 / 306 / 380, spread 6.4).
 
 **Decisions for Tamsin:**
 
-1. **Tunnelling (+11 to +12)** (measured 27 November, above): Quantum Gravity Experiments as CORE with Quantum Computing at ×1 brings it to +2.5 / +9 / +5 and the spread to 6.9, at 305 / 306 / 379.
+1. **The way forward** (`ftl_review_20261127.md`, 27 November): a definition of done, a frozen yardstick, one structural pass and one price pass, then stop. Plenum (+5 to +9) is the one method outside 5 turns of its field.
 2. **The benchmark players.** Should the expert and the rivals fund visible work first (`VISPREF=1`)? It's a modelling question, not a design one. Measured on 17 October with both quantum-gravity rows; it would need re-measuring on v3.128, with the turns it takes off the science victory paid back (the prototype at 10× the Space price was the measured way).
 3. **The other ways to level the methods**, measured before v3.127 (each would now need re-measuring on top of it):
    - **Treat the depth.** The sync report's three prerequisite changes, three dearer rows and Space ×1.1, measured so far only with the old players.
